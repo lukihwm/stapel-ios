@@ -1,0 +1,19 @@
+name: App prüfen
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  bauen:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: unzip -qo stapel-huelle.paket && bash skripte/pruefen.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bilder
+          path: bilder
